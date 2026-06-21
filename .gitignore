@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# Dbcube runtime (native engine binaries, generated artefacts)
+.dbcube/
+dbcube/types.ts
+*.db
+*.db-shm
+*.db-wal
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# editor / OS noise
+.lh/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,54 @@
+name: 🐛 Bug report
+description: Report something that isn't working as expected
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report! A small, runnable
+        reproduction is the single most helpful thing you can include.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: Include the full error message and stack trace if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: The smallest code / `.cube` snippet that reproduces the issue.
+      render: ts
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Database engine
+      options:
+        - PostgreSQL
+        - MySQL
+        - SQLite
+        - MongoDB
+        - Other / N/A
+    validations:
+      required: true
+  - type: input
+    id: dbcube-version
+    attributes:
+      label: Dbcube version
+      description: Output of `npx dbcube version`
+      placeholder: e.g. 5.2.8
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, and (if relevant) database version.
+      placeholder: e.g. Windows 11, Node 22.14, PostgreSQL 16
+    validations:
+      required: true
