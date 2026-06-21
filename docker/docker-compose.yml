@@ -1,0 +1,63 @@
+# Local databases to try Dbcube against — start what you need:
+#
+#   docker compose -f docker/docker-compose.yml up -d postgres
+#   docker compose -f docker/docker-compose.yml up -d            # all of them
+#   docker compose -f docker/docker-compose.yml down -v          # stop + wipe
+#
+# Ports start at 35432 to avoid clashing with anything you already run.
+# Credentials are throwaway — for local development only.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: dbcube-postgres
+    ports:
+      - "35432:5432"
+    environment:
+      POSTGRES_USER: dbcube
+      POSTGRES_PASSWORD: dbcube
+      POSTGRES_DB: app
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dbcube"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - dbcube-pg:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8
+    container_name: dbcube-mysql
+    ports:
+      - "33306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: dbcube
+      MYSQL_DATABASE: app
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pdbcube"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - dbcube-mysql:/var/lib/mysql
+
+  mongo:
+    image: mongo:7
+    container_name: dbcube-mongo
+    ports:
+      - "37017:27017"
+    command: mongod --replSet rs0 --bind_ip_all
+    healthcheck:
+      # initiates a single-node replica set on first check (needed for transactions)
+      test: |
+        mongosh --quiet --eval "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'127.0.0.1:27017'}]}).ok }"
+      interval: 3s
+      timeout: 10s
+      retries: 30
+    volumes:
+      - dbcube-mongo:/data/db
+
+volumes:
+  dbcube-pg:
+  dbcube-mysql:
+  dbcube-mongo:

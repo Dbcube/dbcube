@@ -164,6 +164,34 @@ npx dbcube migrate:rollback    # roll back the last migration
 npx dbcube doctor              # health checks
 ```
 
+## Try it locally
+
+This repo ships a Docker setup and a runnable starter so you can try Dbcube in
+under a minute:
+
+```bash
+git clone https://github.com/Dbcube/dbcube && cd dbcube
+./scripts/db.sh up postgres            # start a local Postgres
+cd examples/quickstart
+npm install && npm run setup && npm start
+```
+
+## What's in this repo
+
+```
+dbcube/
+├── examples/quickstart/   a minimal, runnable Dbcube app
+├── docker/                docker-compose for Postgres / MySQL / MongoDB
+├── scripts/               db.sh — start/stop local databases
+├── sandbox/               a scratch file to try queries
+├── ARCHITECTURE.md        how Dbcube is put together (high level)
+└── .env.example           connection strings for the docker databases
+```
+
+> The native engine and the published packages are not in this repo — they're on
+> npm (`npm install dbcube`). This is the community front door: docs, examples and
+> setup. See [ARCHITECTURE.md](./ARCHITECTURE.md).
+
 ## Ecosystem
 
 | Repo | What |

@@ -1,0 +1,15 @@
+{
+  "name": "dbcube-quickstart",
+  "private": true,
+  "type": "commonjs",
+  "description": "Minimal runnable Dbcube app — connect, define a table, query.",
+  "scripts": {
+    "db:up": "docker compose -f ../../docker/docker-compose.yml up -d postgres",
+    "setup": "dbcube run table:fresh && dbcube run seeder:add && dbcube generate",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dbcube": "latest",
+    "dotenv": "^16.4.5"
+  }
+}

@@ -1,0 +1,28 @@
+@database("app");
+
+@meta({
+  name: "users";
+  description: "User accounts";
+});
+
+@columns({
+  id: {
+    type: "int";
+    options: ["primary", "autoincrement"];
+  };
+  name: {
+    type: "varchar";
+    length: "255";
+    options: ["not null"];
+  };
+  email: {
+    type: "varchar";
+    length: "255";
+    options: ["not null", "unique"];
+  };
+  status: {
+    type: "varchar";
+    length: "20";
+    defaultValue: "active";
+  };
+});

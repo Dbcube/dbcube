@@ -1,0 +1,10 @@
+@database("app");
+@table("users");
+
+@fields("name", "email", "status");
+
+@dataset(
+  ("Ada Lovelace",   "ada@example.com",   "active"),
+  ("Linus Torvalds", "linus@example.com", "active"),
+  ("Grace Hopper",   "grace@example.com", "inactive")
+);
