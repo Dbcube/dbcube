@@ -55,4 +55,10 @@ and community. The published packages live on npm:
 The native engine is distributed as a prebuilt binary, fetched automatically for
 your platform on install — no toolchain required.
 
+> ⚖️ **The native engine binary is proprietary.** It is not MIT-licensed.
+> Decompiling, disassembling, decompressing, deobfuscating or otherwise
+> reverse-engineering it — or attempting to extract its source code, internal
+> structure or algorithms — is **strictly prohibited and illegal**, and infringes
+> Dbcube's intellectual property rights. Use it only through the public API.
+
 > For the day-to-day API and guides, see **[dbcube.dev](https://dbcube.dev)**.

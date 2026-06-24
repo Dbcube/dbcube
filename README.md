@@ -226,4 +226,26 @@ Found a vulnerability? Please report it privately — see [SECURITY.md](./SECURI
 
 ## License
 
-[MIT](./LICENSE) © Dbcube
+The `dbcube` packages and the contents of this repository are [MIT](./LICENSE)
+licensed © Dbcube.
+
+### ⚖️ The native engine binary is proprietary — no reverse engineering
+
+The high-performance **native engine binary** (the Rust core, downloaded
+automatically on install) is **NOT** covered by the MIT license. It is
+**proprietary software** distributed under a separate, restrictive license, and
+it is the protected intellectual property of Dbcube.
+
+You are **strictly prohibited** from:
+
+- Decompiling, disassembling, decompressing, unpacking, deobfuscating or
+  reverse-engineering the binary, in whole or in part;
+- Attempting to derive, extract or reconstruct its source code, internal
+  structure, algorithms, data formats or any other information from it;
+- Modifying, repackaging or redistributing the binary outside the official
+  `dbcube` packages.
+
+These actions are **illegal**, infringe Dbcube's intellectual property rights
+(including copyright and trade-secret protections) and may result in legal
+action. The binary may be used **only** as distributed, through the public
+`dbcube` API.
